@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<!--[if lt IE 7]>      <html class="no-js lt-ie9 lt-ie8 lt-ie7"> <![endif]-->
+<!--[if IE 7]>         <html class="no-js lt-ie9 lt-ie8"> <![endif]-->
+<!--[if IE 8]>         <html class="no-js lt-ie9"> <![endif]-->
+<!--[if gt IE 8]><!--> <html class="no-js"> <!--<![endif]-->
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+        <title>Candy Flick</title>
+        <meta name="application-name" content="Candy Flick" />
+        <meta name="msapplication-tooltip" content="Candy Flick" >
+        <meta name="description" content="Candy Flick">
+        <meta content="width=640,minimum-scale=0.5,user-scalable=yes,maximum-scale=1.0" name="viewport">
+        <link rel="stylesheet" href="css/normalize.css">
+        <link rel="stylesheet" href="css/main.css">
+        <script src="js/vendor/modernizr-2.6.2.min.js"></script>
+    </head>
+    <body>
+        <header class="header">
+            <div class="i-candy-flick">
+                <div class="container">
+                    <i class="icon-free mobile"></i>
+                    <a class="candy-flick-icon" href="https://web.archive.org/web/20131207041114if_/https://itunes.apple.com/us/app/id580083943?mt=8"></a>
+                    <div class="header-text">
+                        <h1>Om Nom: CANDY FLIck</h1>
+                        <h2>comes to life… any place, any time!</h2>
+                        <p class="desktop">This augmented reality app brings Om Nom, little green monster, to life. Enjoy 3D animation and have fun feeding your own Om Nom candy that he loves wherever you go together.</p>
+                        <div class="downloads-info">
+                            <a class="appstore-icon" href="https://web.archive.org/web/20131207041114if_/https://itunes.apple.com/us/app/id580083943?mt=8" title="Download on the AppStore"></a>
+                            <div class="downloads-info-text desktop">Best off all?<br>IT ‘S FREE!</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </header>
+        <div class="green-wave"></div>
+        <section class="content">
+            <div class="container">
+                <div class="instructions">
+                    <a class="icon-print desktop" href="media/CandyFlick_marker.pdf"></a>
+                    <a class="icon-download mobile" href="media/CandyFlick_marker.pdf"></a>
+                    <div class="i-first desktop"></div>
+                    <div class="i-second desktop"></div>
+                    <div class="i-third desktop"></div>
+                </div>
+                <div id="slides" class="slider desktop">
+                    <div class="iphone-bg"></div>
+                    <div class="slides_container">
+                        <div><img src="img/slide-1.jpg" alt="Slide 1"></div>
+                        <div><img src="img/slide-2.jpg" alt="Slide 2"></div>
+                        <div><img src="img/slide-3.jpg" alt="Slide 3"></div>
+                        <div><img src="img/slide-4.jpg" alt="Slide 4"></div>
+                    </div>
+                    <a href="#" class="slidernext">Next</a>
+                </div>
+            </div>
+            <footer class="container">
+                <div class="copyright">
+                    <a href="http://zeptolab.com">ZeptoLab UK Limited © 2012 All rights reserved</a>
+                </div>
+                <div class="terms-and-privacy">
+                    <ul class="terms-and-privacy-list">
+                        <li class="terms-and-privacy-item">
+                            <a class="terms-and-privacy-link terms" href="terms.html">Terms of use</a>
+                        </li>
+                        <li class="terms-and-privacy-item">
+                            <a class="terms-and-privacy-link privacy" href="privacy.html">Privacy Policy </a>
+                        </li>
+                    </ul>
+                </div>
+            </footer>
+        </section>
+        <script src="js/vendor/jquery-1.8.2.min.js"></script>
+        <script src="js/slides.min.jquery.js"></script>
+        <script src="js/main.js"></script>
+    <script>
+        //hide urlbar
+        addEventListener("load", function()
+        {
+            setTimeout(hideURLbar, 0);
+        }, false);
+
+        function hideURLbar()
+        {
+            window.scrollTo(0, 1);
+        }
+        // hide link border
+
+        var scroller=false;
+
+        $j('a').live( 'touchstart',function(event){
+            var elem=$(this);
+            clickable=setTimeout(function () {
+                elem.addClass('active');
+            }, 100);
+        });
+
+        $j('a').live( 'touchmove',function(event){
+            clearTimeout(clickable);
+            scroller=true;
+        });
+
+        $j('a').live( 'touchend',function(event){
+            var elem=$(this);
+            clearTimeout(clickable);
+            if(!scroller)
+            {
+                elem.addClass('active');
+                setTimeout(function () {
+                    elem.removeClass('active');
+                }, 50);
+            }
+            else
+            {
+                elem.removeClass('active');
+            }
+        });
+    </script>
+    </body>
+</html>

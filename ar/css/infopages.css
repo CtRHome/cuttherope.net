@@ -1,0 +1,465 @@
+@font-face {
+    font-family: 'bangersregular';
+    src: url('../font/bangers-webfont.eot');
+    src: url('../font/bangers-webfont.eot?#iefix') format('embedded-opentype'),
+    url('../font/bangers-webfont.woff') format('woff'),
+    url('../font/bangers-webfont.ttf') format('truetype'),
+    url('../font/bangers-webfont.svg#bangersregular') format('svg');
+    font-weight: normal;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: 'gooddogregular';
+    src: url('../font/gooddog_new-webfont.eot');
+    src: url('../font/gooddog_new-webfont.eot?#iefix') format('embedded-opentype'),
+    url('../font/gooddog_new-webfont.woff') format('woff'),
+    url('../font/gooddog_new-webfont.ttf') format('truetype'),
+    url('../font/gooddog_new-webfont.svg#gooddog_newregular') format('svg');
+    font-weight: normal;
+    font-style: normal;
+
+}
+
+html,
+button,
+input,
+select,
+textarea {
+    color: #222;
+}
+
+body {
+    font-size: 1em;
+    line-height: 1.4;
+    overflow-x: hidden;
+}
+
+h1, h2 {
+    font-family: 'bangersregular', sans-serif;
+    font-weight: normal;
+    color: #fff;
+}
+h1 {
+    margin: 0;
+    font-size: 3.4em;
+    text-shadow: 3px -1px #494B4D, -1px -1px #494B4D, 0px 4px #494B4D;
+}
+h2 {
+    margin: 0;
+    font-size: 2em;
+    text-shadow: 2px -1px #494B4D, -1px -1px #494B4D, 1px 3px #494B4D;
+    letter-spacing: 2px;
+    line-height: 1em;
+}
+
+.no-textshadow h2 {font-size: 1.8em;}
+
+::-moz-selection {
+    background: #b3d4fc;
+    text-shadow: none;
+}
+
+::selection {
+    background: #b3d4fc;
+    text-shadow: none;
+}
+
+.visuallyhidden {
+    border: 0;
+    clip: rect(0 0 0 0);
+    height: 1px;
+    margin: -1px;
+    overflow: hidden;
+    padding: 0;
+    position: absolute;
+    width: 1px;
+}
+
+.visuallyhidden.focusable:active,
+.visuallyhidden.focusable:focus {
+    clip: auto;
+    height: auto;
+    margin: 0;
+    overflow: visible;
+    position: static;
+    width: auto;
+}
+
+.clearfix:before,
+.clearfix:after {
+    content: " ";
+    display: table;
+}
+
+.clearfix:after {
+    clear: both;
+}
+
+.clearfix {
+    *zoom: 1;
+}
+
+img {
+    vertical-align: middle;
+}
+
+.mobile {display: none;}
+.container {width: 960px; margin: 0 auto; overflow: hidden;}
+
+.header {
+    width: 100%;
+    height: 145px;
+    background: #ee9900 url("../img/bg-orange.jpg") repeat-x;
+}
+
+.head-link, head-link:hover  {color: #fff; text-decoration: none;}
+    .header-text {
+        padding: 15px 0 0 0;
+    }
+
+        .header-text h1 { float: left;}
+
+        .header-text p {
+            margin:1.6em 0;
+            font-family: 'Myriad Pro', Helvetica, Arial, sans-serif;
+        }
+
+        .appstore-icon {
+            width: 280px;
+            height: 87px;
+            margin: 2px 0 0 0;
+            float: left;
+            display: block;
+            background: transparent url("../img/sprite-desktop.png") no-repeat 0 0;
+        }
+            .appstore-icon:hover {
+                background-position: 0px -93px;
+            }
+
+        .downloads-info {float: right;}
+
+        .downloads-info-text {
+            width: 190px;
+            margin: 2px 0 0 250px;
+            font-weight: bold;
+            font-size: 1.4em;
+            text-transform: uppercase;
+            background-color: #FFC500;
+            -webkit-border-radius: 6px;
+            border-radius: 6px;
+            padding: 10px 0px 10px 40px;
+        }
+            .lt-ie8 .downloads-info-text {padding-left: 10px;}
+.green-wave {
+    width: 100%;
+    height: 27px;
+    margin: -27px 0 0 0;
+    display: block;
+    background: transparent url("../img/bg-green-wave.png") repeat-x;
+}
+
+.content {
+    padding-bottom: 40px;
+    overflow: hidden;
+    background: transparent url("../img/bg-green.jpg") repeat;
+}
+    
+
+.copyright {
+    float: left;
+    display: block;
+    width: 530px;
+    text-align: center;
+    font-family: 'gooddogregular', Helvetica, Arial, sans-serif;
+    font-size: 1.4em;
+    color: #221008;
+}
+
+.copyright > a,
+.copyright > a:hover {text-decoration: none; color: #221008; }
+
+.terms-and-privacy {
+    float: right;
+    width: 430px;
+    display: block;
+}
+
+    .terms-and-privacy-list {
+        list-style: none;
+        margin: 0 auto;
+        padding: 0;
+        text-align: center;
+    }
+
+        .terms-and-privacy-item {
+            display: inline;
+            margin: 0 9px;
+        }
+
+            .terms-and-privacy-link {
+                padding: 0 0 20px 0;
+                font-family: 'gooddogregular', Helvetica, Arial, sans-serif;
+                font-size: 1.4em;
+                color: #221008;
+                text-decoration: none;
+                background: transparent url("../img/sprite-desktop.png") no-repeat;
+            }
+                .terms-and-privacy-link:hover {background: none;}
+            .terms {background-position: -21px -390px;}
+            .privacy {background-position: -157px -390px;}
+
+    .text-head {
+        font-family: 'gooddogregular', Helvetica, Arial, sans-serif;
+        /*font-size: 1.875em;*/
+        font-size: 2.15em;
+        text-shadow: 1px 1px #085245;
+        text-align: center;
+        padding: 40px 0 0 0;
+        margin-bottom: 20px;
+        text-transform: uppercase;
+        position: relative;
+    }
+
+    .last-modified { 
+        font-family: 'Myriad Pro', Helvetica, Arial, sans-serif; 
+        font-size: 1.01em; 
+        color: #FFFFFF;
+        text-shadow: none; 
+        padding: 5px 0 0 30px;
+        /*font-size: 14px;*/
+        font-size: 0.46em;
+        text-transform: none;
+        letter-spacing: 0;
+        position: absolute; 
+        top:40px; 
+        right: 10px;
+    }
+    .date-last-modified { 
+        font-size: 1.155em; 
+        font-weight: bold;
+    }
+
+    .terms-content {
+        color: #FFFFFF;
+        font-size: 0.875em;
+        font-family: 'Myriad Pro', Helvetica, Arial, sans-serif;
+    }
+
+    .text-about {  padding: 0 19px}
+
+    .items-list { margin-top: 2em; padding: 0 19px}
+
+        .item-head {
+            display: block;
+            /*height: 43px;*/
+            line-height: 1.2em;
+            margin: 10px 0 10px;
+            overflow: hidden;
+            font-size: 2em;
+            font-family: 'gooddogregular', Helvetica, Arial, sans-serif;
+            
+        }
+            .item-link {
+                color: #FFFFFF;
+                text-decoration: none;
+                cursor: default;
+            }
+        .item-text {
+            display: block;
+            margin: 10px 0 25px;
+            /*padding: 0 15px;*/
+        }
+            .item-text a {
+                color: #febd24;
+            }
+            .item-text a:hover { 
+                color: #ffd677
+            }
+            .item-text p {
+                margin: 0.75em 0;
+            }
+
+.back {
+    width: 226px;
+    height: 66px;
+    display: block;
+    margin: 0 auto;
+    line-height: 70px;
+    background: transparent url("../img/sprite-for-infopages.png") no-repeat center bottom;
+    background-position: 0px 0px;
+    text-decoration: none;
+    font-family: 'gooddogregular', Helvetica, Arial, sans-serif;
+    font-weight: normal;
+    font-size: 2.6em;
+    color: white;
+    text-shadow: -1px -1px #000, -1px 1px #000, 1px 1px #000, 1px -1px #000, 1px 4px #3d330e;
+    text-align: center;
+}
+.back:hover {
+    background-position: 0px -100px;
+    text-decoration: none;
+    color: white;
+}
+    /*.no-textshadow .back {color: #494b4d;}*/
+
+.navigation {
+    margin-bottom: 30px;
+}
+
+
+@media all and (max-width: 900px) {
+    .i-candy-flick {background-position-x: 40%;}
+}
+
+@media only screen and (max-width: 950px) {
+    .mobile {display: block;}
+    .desktop {display: none;}
+
+    .header { height: 65px;}
+
+    .container {
+        width: 640px;
+    }
+
+    .header-text {
+        width: 100%;
+        margin: 10px 0 0 0;
+        padding: 30px 0 0 0;
+        float: none;
+    }
+
+    .text-head {
+        font-size: 4em;
+        padding: 10px 0 0 0;
+        margin-bottom: 0;
+    }
+
+    .text-about {
+        margin-top: 0px;
+    }
+
+    .last-modified { 
+        font-family: 'Myriad Pro', Helvetica, Arial, sans-serif; 
+        font-size: 1.01em; 
+        color: #FFFFFF;
+        text-shadow: 1px 1px #c85010; 
+        padding: 5px 0 0 30px;
+        position: relative; 
+        top:auto;
+        right: auto;
+    }
+    .date-last-modified { 
+        font-size: 1.155em; 
+        font-weight: bold;
+    }
+
+    h1 {font-size: 2.8em;}
+    h2 {font-size: 1.6em;}
+
+    .item-head { 
+        width: 610px;
+        height: 66px;
+        background: transparent url("../img/sprite-for-infopages.png") no-repeat -300px 0px;
+        font-size: 1.7em;
+    }
+    .text-about {
+        font-size: 1.15em;
+        line-height: 1.25em;
+        width: 590px;
+        padding: 0 25px;
+    }
+
+    .items-list {
+        padding: 0 15px;
+    }
+    .item-link {
+        height: 66px;
+        width: 610px;
+        display: table;
+        cursor: pointer;
+    }
+    .arrow {
+        height: 21px;
+        margin: 20px 14px 0 14px;
+        width: 32px;
+        background: url("../img/sprite-for-infopages.png") no-repeat scroll -240px -30px  transparent;
+        display: block;
+    }
+    .item-link.active .arrow {
+        background-position: -240px 0px;
+    }
+    .link-text {
+        width: 530px;
+        padding: 0 20px 6px 0;
+        display: table-cell;
+        vertical-align: middle;
+        font-family: 'Myriad Pro', Helvetica, Arial, sans-serif;
+        line-height: 1em;
+        font-weight: bold;
+        text-shadow: 1px 1px #dd6a01;
+        font-size: 1em;    
+    }
+    .item-text {
+        font-size: 1.15em;
+        line-height: 1.25em;
+        padding: 0 10px;
+    }
+    .item-text p {
+        margin: .75em 0;
+    }
+
+
+    .terms-and-privacy {
+        float: none;
+        width: 100%;
+        display: block;
+        margin: -87px 0 44px 0;
+        text-align: center;
+    }
+    .terms-and-privacy-link {
+        background: transparent url("../img/sprite-for-infopages.png") no-repeat -600px -166px;
+        font-size: 2em;
+    }
+
+    .terms {}
+
+    .privacy {}
+
+    .navigation {
+        margin-bottom: -15px;
+    }
+
+    .copyright {
+        float: none;
+        display: block;
+        width: 100%;
+        text-align: center;
+        padding-top: 60px;
+        font-size: 2em;
+    }
+
+    .back {
+        width: 300px;
+        height: 121px;
+        line-height: 121px;
+        background: transparent url("../img/sprite-for-infopages.png") no-repeat center bottom;
+        background-position: -300px -100px;
+        font-family: 'gooddogregular', Helvetica, Arial, sans-serif;
+        font-size: 5em;
+        color: white;
+        text-shadow: -1px -1px #000, -1px 1px #000, 1px 1px #000, 1px -1px #000, 1px 4px #3d330e;
+        text-align: center;
+    }
+
+    .back:hover {
+        background-position: -300px -100px;
+    }
+
+}
+
+
+@media only screen and (-webkit-min-device-pixel-ratio: 1.5) {
+
+}
+
