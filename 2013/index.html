@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html class="version_net">
+<head>
+    <!--[if lte IE 8]><script>location.href='oldie.html';</script><![endif]-->
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"/>
+
+    <title>Cut the Rope, Time Travel, Experiments, Om Nom,Game, App, Puzzle</title>
+    <link rel="canonical" href="http://ctrhome.github.io/cuttherope.net/2013/" />
+    <meta name="description" content="Play Cut the Rope! A mysterious package has arrived, and the little monster inside has only one request… CANDY!">
+
+    <meta name="application-name" content="Cut the Rope" />
+    <meta name="msapplication-tooltip" content="Play Cut the Rope! A mysterious package has arrived, and the little monster inside has only one request… CANDY!" />
+    <meta name="msapplication-navbutton-color" content="#659729" />
+    <meta name="msApplication-ID" content="App"/>
+    <meta name="msApplication-PackageFamilyName" content="ZeptoLabUKLimited.CutTheRope_sq9zxnwrk84pj"/>
+    <link rel="shortcut icon" href="/favicon.ico" type="image/x-icon" />
+
+    <meta property="og:title" content="Cut the Rope" />
+    <meta property="og:type" content="game" />
+    <meta property="og:url" content="http://ctrhome.github.io/cuttherope.net/2013/" />
+    <meta property="og:image" content="http://ctrhome.github.io/cuttherope.net/fb.png" />
+    <meta property="og:site_name" content="Cut the Rope" />
+    
+    <link href="css/ctr.css?108" rel="stylesheet" type="text/css">
+    <link href="css/page.css?108" rel="stylesheet" type="text/css">
+
+    <link href="css/jquery.mCustomScrollbar.css" rel="stylesheet" type="text/css">
+
+    <script type="text/javascript">
+        var _gaq = _gaq || [];
+        _gaq.push(['_setAccount', 'UA-26679617-8']);
+        _gaq.push(['_setDomainName', 'cuttherope.net']);
+        _gaq.push(['_trackPageview']);
+    </script>
+
+    <script src="scripts/jsapi.js" type="text/javascript"></script>
+
+    <noscript>
+        <link href="css/nojavascript.css" rel="stylesheet" type="text/css">
+    </noscript>
+</head>
+<body class="ctrCursor main_page">
+
+<section class="game" id="game_top">
+<div class="ultrawrap">
+
+<aside>
+    <div class="width">
+        <a href="/" class="logo"></a>
+        <div class="boxes"></div>
+        <div id="lang">
+            <div id="gameContainer">
+                <div id="gameArea" class="hideBeforeLoad">
+                    <canvas id="c"></canvas>
+                    <div id="loadingPanel" class="panel"></div>
+                    <div id="startBackground" class="panel"></div>
+                    <div id="menuBackground" class="panel"></div>
+                    <div id="levelBackground" class="panel">
+                        <canvas id="levelCanvas"></canvas>
+                        <div id="levelTape" class="levelTape"></div>
+                    </div>
+
+                    <div id="shadowPanel" class="panel">
+                        <canvas id="shadowCanvas" width="1024" height="576"></canvas>
+                    </div>
+                    <div id="menuPanel" class="panel seethrough">
+                        <div class="panelContent">
+                            <div id="menuLogo" ></div>
+                            <div id="menuBtnVbox" class="fBtnVBox">
+                                <div id="playBtn" class="fBtn"><img src="" /></div>
+                                <div id="optionsBtn" class="fBtn"><img src="" /></div>
+                            </div>
+                        </div>
+                        <div id="miniOptionsMenu">
+                            <div id="optionSd"></div>
+                            <div id="optionHd"></div>
+                            <div id="optionSound" class="ctrPointer"></div>
+                            <div id="optionMsg"></div>
+                        </div>
+                    </div>
+
+                    <div id="boxPanel" class="panel seethrough">
+
+                        <canvas id="boxCanvas" width="1024" height="576"></canvas>
+
+                        <div id="boxScore" class="hideFromMouse"><img src="" /></div>
+
+                        <div id="boxNavBack">
+                            <div class="boxNavDisabled">
+                            </div>
+                        </div>
+                        <div id="boxNavForward">
+                            <div>
+                            </div>
+                        </div>
+                        <div id="boxBack" class="bBtn">
+                        </div>
+                    </div>
+                    <div id="levelPanel" class="panel">
+                        <div id="levelScore">
+                            <img src="" /></div>
+                        <div id="levelBack" class="bBtn">
+                        </div>
+                        <div id="levelOptions"></div>
+                        <div id="levelResults">
+                            <div id="resultStatus"><img src="" /></div>
+                            <div class="starCase">
+                                <div id="resultStar1" class=""></div>
+                                <div id="resultStar2" class=""></div>
+                                <div id="resultStar3" class=""></div>
+                            </div>
+                            <div id="resultTicker">
+                                <img id="resultTickerLabel" />
+                                <img id="resultTickerValue" />
+                                <img id="resultTickerMessage" />
+                            </div>
+                            <div class="line"></div>
+                            <div id="resultScore"></div>
+                            <div class="btnCase">
+                                <div id="replayBtn" class="sBtn"><img src="" /></div>
+                                <div id="lrMenuBtn" class="sBtn"><img src="" /></div>
+                                <div id="nextBtn" class="sBtn"><img src="" /></div>
+                            </div>
+                            <div id="resultImproved"></div>
+                        </div>
+                    </div>
+
+                    <div id="gameCompletePanel" class="panel">
+                        <div id="congrats"></div>
+                        <div id="finalScore"><img src="" /></div>
+                        <div id="finalShareBtn" class="mBtn"><img src="" /><div id="ffb"></div></div>
+                        <a href="http://www.zeptolab.com/ctr/" id="finalFunBtn" class="lBtn" target="_blank"><img src="" /><div id="funOmNom"></div></a>
+                        <div id="gameCompleteBack" class="bBtn"></div>
+                    </div>
+
+                    <div id="optionsPanel" class="panel">
+                        <div class="fBtnVBox">
+                            <div id="optionsTitle"><img src="" /></div>
+                            <div id="soundBtn" class="mini-button ctrCursor"><div id="options-speaker"></div><div class="options-x"></div></div>
+                            <div id="musicBtn" class="mini-button ctrCursor"><div id="options-note"></div><div class="options-x"></div></div>
+                            <div id="langBtn" class="fBtn"><img src="" /><div id="flag"></div></div>
+                            <div id="resetBtn" class="fBtn"><img src="" /></div>
+                            <div id="creditsBtn" class="fBtn"><img src="" /></div>
+                            <div id="dragBtn"><img id="dragText" /><div class="options-check-disabled"></div></div>
+                            <div id="cutBtn" class="ctrCursor"><img id="cutText" /><div class="options-check"></div></div>
+                        </div>
+                        <div id="optionsBack" class="bBtn"></div>
+                    </div>
+                    <div id="d" class="panel ctrPointer">
+                        <img id="dmsg" />
+                        <div id="dframe">
+                            <div id="dpic"></div>
+                        </div>
+                        <div id="dshareBtn" class="fBtn"><img src="" /><div id="dfb"></div></div>
+                    </div>
+                    <div id="gameBtnTray">
+                        <div id="gameMsg" class="allSound"></div>
+                        <div id="gameSound" class="ctrPointer allSound"></div>
+                        <div id="gameRestartBtn" class="ctrPointer"></div>
+                        <div id="gameMenuBtn" class="ctrPointer"></div>
+                    </div>
+                    <div id="levelMenu">
+                        <div class="fBtnVBox">
+                            <div id="continueBtn" class="fBtn"><img src="" /></div>
+                            <div id="skipBtn" class="fBtn"><img src="" /></div>
+                            <div id="selectBtn" class="fBtn"><img src="" /></div>
+                            <div id="menuBtn" class="fBtn"><img src="" /></div>
+                        </div>
+                    </div>
+
+                    <div id="boxCutter"></div>
+                    <div id="tapeRoll"></div>
+                    <div id="video"></div>
+                    <div id="fadeToBlack" class="panel"></div>
+                </div>
+                <canvas id="e"></canvas>
+
+                <div id="loaderWindow">
+                    <div id="loaderBubbles">
+                        <img id="loaderLogo" src="images/page/loader-logo.png" />
+                        <div id="loaderCanvasHost">
+                            <canvas id="loaderCanvas"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="menu">
+            <a href="https://apps.apple.com/app/cut-the-rope-gold/id1024505111" class="menu-item iphone active" target="_blank">Download "Cut the Rope" for iPhone</a>
+            <a href="https://apps.apple.com/app/cut-the-rope-gold/id1024505111" class="menu-item ipad active" target="_blank">Download "Cut the Rope" for iPad</a>
+            <a href="https://play.google.com/store/apps/details?id=com.zeptolab.ctr.paid" class="menu-item android active" target="_blank">Download "Cut the Rope" for Android</a>
+            <a href="https://web.archive.org/web/20130522042059if_/https://itunes.apple.com/app/id501315464" class="menu-item mac active" target="_blank">Download "Cut the Rope" for Mac</a>
+            <a href="http://www.gamehouse.com/download-games/cut-the-rope/" class="menu-item pc active" target="_blank">Download "Cut the Rope" for PC</a>
+        </div>
+        <div id="social">
+            <div id="fb-root"></div>
+            <a class="addthis_button_facebook_like facebook" fb:like:layout="box_count" fb:like:locale="en_US" addthis:url="http://www.cuttherope.net/"></a>
+            <a class="addthis_button_tweet twitter" tw:count="vertical" addthis:url="http://www.cuttherope.net/"></a>
+            <div class="pinterest">
+                <a href="http://pinterest.com/pin/create/button/?url=http%3A%2F%2Fpinterest.com%2Fcuttherope%2F&media=http%3A%2F%2Fwww.cuttherope.net%2Fpin.png&description=Cut%20the%20Rope" class="pin-it-button" count-layout="vertical">    <img border="0" src="//assets.pinterest.com/images/PinExt.png" title="Pin It" />
+                </a>
+            </div>
+            <script type="text/javascript" src="http://s7.addthis.com/js/300/addthis_widget.js#pubid=xa-506d6ba737236b31"></script>
+        </div>
+    </div>
+</aside>
+</div>
+    <!-- <footer></footer> -->
+
+
+
+    <!-- burgerking's banner -->
+    <!-- <a id="burgerking-banner" class="link-burger" href="#" target="_blank">Burger King
+        <div class="burger-monster-bg">
+            <div class="burger-content">
+                <div class="text"></div>
+                <i class="play"></i>
+            </div>
+            <footer></footer>
+        </div>
+    </a> -->
+    <!-- end burgerking's banner -->
+
+    <!-- puddingmonsters's banner -->
+    <!-- <a id="puddingmonsters-banner" class="link-padding-monsters" href="http://puddingmonsters.com/" target="_blank">Padding Monsters
+        <div class="padding-monsters-bg">
+            <div class="eyes">
+                <div class="eye left-eye">
+                    <i class="narrowed-eye visuallyhidden"></i>
+                    <i class="closed-eye visuallyhidden"></i>
+                </div>
+                <div class="eye right-eye">
+                    <i class="narrowed-eye visuallyhidden"></i>
+                    <i class="closed-eye visuallyhidden"></i>
+                </div>
+                <div class="check-now"></div>
+            </div>
+            <footer></footer>
+        </div>
+    </a> -->
+    <!-- end puddingmonsters's banner -->
+
+    <!-- time travel 's banner -->
+    <div id="time-travel-banner" class="link-time-travel">Cut the Rope: Time Travel
+        <div class="tt-bg">
+            <div class="tt-inner">
+                <div class="b-links">
+                    <ul class="tt-list-links">
+                        <li class="tt-list-item"><a class="tt-link-os iphone" href="https://itunes.apple.com/app/id608899141" title="Download Cut the Rope: Time Travel for iPhone">iPhone</a></li>
+                        <li class="tt-list-item"><a class="tt-link-os ipad" href="https://web.archive.org/web/20130506034835if_/https://itunes.apple.com/app/id608901634" title="Download Cut the Rope: Time Travel for iPad">iPad</a></li>
+                        <li class="tt-list-item"><a class="tt-link-os android" href="https://play.google.com/store/apps/details?id=com.zeptolab.timetravel.free.google" title="Download Cut the Rope: Time Travel for Android">Android</a></li>
+                    </ul>
+                </div>
+            </div>
+            <footer></footer>
+        </div>
+    </div>
+    <!-- end time travel 's banner -->
+
+
+</section>
+<!-- <section class="banner">
+<div class="wrap">
+    <img src="images/page/baner.png" width="980" height="170" alt="">
+</div>
+<footer></footer>
+</section> -->
+<p><a id="cartoons"></a></p>
+<section class="video" id="newcartoon">
+    <div class="wrap video_wrap">
+  <div class="container">
+        <div class="video_prew" id="videoblock">
+            <div class="control-btn">
+                <ul class="control-btn-list">
+<!--                     <li class="control-btn-item" id="play_prev_li">
+                        <a href=""
+                           class="control-btn-link play_prev_btn"
+                           id="play_prev_btn"
+                           onclick="playPrev(); return false">
+                        </a>
+                    </li> -->
+                    <li class="control-btn-item" id="play_li">
+                        <a href=""
+                           class="control-btn-link play_btn"
+                           id="play"
+                           onclick="play_video(); return false">
+                        </a>
+                    </li>
+                    <li class="control-btn-item" id="replay_li">
+                        <a href=""
+                           class="control-btn-link replay_btn"
+                           id="replay_btn"
+                           onclick="replay(); return false">
+                        </a>
+                    </li>
+                    <li class="control-btn-item" id="play_next_li">
+                        <a href=""
+                           class="control-btn-link play_next_btn"
+                           id="play_next_btn"
+                           onclick="playNext(); return false">
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
+
+            <div class="videoDiv"><p id="videoDiv">Loading...</p></div>
+            <div id="soclink_onvideo">
+                <div class="twitter"><a href="https://twitter.com/Cut_The_Rope" class="twitter-follow-button" data-show-count="false" data-show-screen-name="false" data-dnt="true"></a></div>
+                <div class="fb-like" data-href="http://www.facebook.com/cuttherope" data-send="false" data-layout="button_count" data-width="50" data-show-faces="false"></div>
+            </div>
+        </div>
+        <div class="wt-scroller">
+            <a href="javascript:void(0)" class="prev-btn" id="prev-btn"></a>
+            <ul class="slides" id="slides">
+              <!-- <ul id="slides-ul"> -->
+
+                <li>
+                  <a href="bj3cbCE56wQ">
+                    <span></span>
+                    <img src="images/gallery/img_2.jpg"
+                         width="128"
+                         height="65"
+                         alt="">
+                  </a>
+                </li>
+                <li>
+                  <a href="Sz1kX1Z3CUE">
+                    <span></span>
+                    <img src="images/gallery/img_1.jpg"
+                         width="128"
+                         height="65"
+                         alt="">
+                  </a>
+                </li>
+                <li>
+                  <a href="AQTX0Ep_hSk">
+                    <span></span>
+                    <img src="images/gallery/img_4.jpg"
+                         width="128"
+                         height="65"
+                         alt="">
+                  </a>
+                </li>
+                <li>
+                  <a href="nkbTsu5Zw_M">
+                    <span></span>
+                    <img src="images/gallery/img_5.jpg"
+                         width="128"
+                         height="65"
+                         alt="">
+                  </a>
+                </li>
+                <li>
+                  <a href="31cZ_oqfNks">
+                    <span></span>
+                    <img src="images/gallery/img_6.jpg"
+                         width="128"
+                         height="65"
+                         alt="">
+                  </a>
+                </li>
+                <li>
+                  <a href="MM1usa8Q6cw">
+                    <span></span>
+                    <img src="images/gallery/img_7.jpg"
+                         width="128"
+                         height="65"
+                         alt="">
+                  </a>
+                </li>
+                <li>
+                  <a href="0Slz8jL_lFg">
+                    <span></span>
+                    <img src="images/gallery/img_8.jpg"
+                         width="128"
+                         height="65"
+                         alt="">
+                  </a>
+                </li>
+                <li>
+                    <a href="mVhO0nFkRds">
+                        <span></span>
+                        <img src="images/gallery/img_9.jpg"
+                             width="128"
+                             height="65"
+                             alt="">
+                    </a>
+                </li>
+                <li>
+                    <a href="b_4ei2Zvrtk">
+                        <span></span>
+                        <img src="images/gallery/img_10.jpg"
+                             width="128"
+                             height="65"
+                             alt="">
+                    </a>
+                </li>
+                <li>
+                    <a href="U6iVvIxde2M">
+                        <span></span>
+                        <img src="images/gallery/img_11.jpg"
+                             width="128"
+                             height="65"
+                             alt="">
+                    </a>
+                </li>
+                <li>
+                    <a href="Ohj7OBbXR9A">
+                        <span></span>
+                        <img src="images/gallery/img_12.jpg"
+                             width="128"
+                             height="65"
+                             alt="">
+                    </a>
+                </li>
+                <li id="newvideo">
+                    <a href="empKU4TDYJ4">
+                        <span></span>
+                        <img src="images/gallery/img_13.jpg"
+                             width="128"
+                             height="65"
+                             alt="">
+                    </a>
+                </li>
+                <li>
+                  <a href="">
+                    <span></span>
+                    <img src="images/gallery/img_3.jpg"
+                         width="128"
+                         height="65"
+                         alt="">
+                    <em class="soon"></em>
+                  </a>
+                </li>                
+
+
+            </ul>
+            <!-- </div> -->
+            <a href="javascript:void(0)" class="next-btn" id="next-btn"></a>
+            <div class="lower-panel"></div>
+        </div>
+    </div>
+    <footer>
+        <div class="follow">
+			<div class="twitter"><a href="https://twitter.com/Cut_The_Rope" class="twitter-follow-button" data-size="large" data-show-count="false" data-show-screen-name="false" data-dnt="true">Follow @Cut_The_Rope</a></div>
+		</div>
+        <div class="fb-like" data-href="http://www.facebook.com/cuttherope" data-send="false" data-width="300" data-show-faces="false"></div>
+        <!--<div class="form">
+             <form id="subscribed">
+            <input type="text" name="mail" placeholder="E-mail"/>
+            <a href="#" class="ok"></a>
+            <div class="result_on">Successfully subscribed!</div>
+            <div class="result_off">Malformed e-mail</div>
+            </form>
+        </div> -->
+    </footer>
+    </div>
+</section>
+<section class="magasin">
+<header>
+</header>
+    <div class="wrap">
+        <a href="https://web.archive.org/web/20130517185257if_/http://shop.cuttherope.net/" class="shop_online" target="_blank">Shop "Cut the Rope" toys and more</a>
+        <a href="https://web.archive.org/web/20130521211843if_/https://itunes.apple.com/app/cut-the-rope-comic/id487758420?mt=8" class="comics" target="_blank">Download "Cut the Rope" comic</a>
+        <ol class="wallpapers" id="wallpapers">
+            <li id="wallp1"><a href="javascript:void(0)" class="wallp">Download fun wallpapers Cut the rope</a>
+                <div class="resolution">
+                    <ol>
+                        <li class="mon">
+                            <a href="images/wallp/1/w_1280_768.jpg" target="_blank">1280x768</a>
+                            <a href="images/wallp/1/w_1280_1024.jpg" target="_blank">1280x1024</a>
+                            <a href="images/wallp/1/w_2560_1440.jpg" target="_blank">2560x1440</a>
+                        </li>
+                        <li class="ipad">
+                            <a href="images/wallp/1/w_768_1024.jpg" target="_blank">Portrait</a>
+                            <a href="images/wallp/1/w_1024_768.jpg" target="_blank">Landscape</a>
+                        </li>
+                        <li class="iphone">
+                            <a href="images/wallp/1/w_640_960.jpg" target="_blank">iPhone 4</a>
+                            <a href="images/wallp/1/w_640x1136-i5.jpg" target="_blank">iPhone 5</a>
+                        </li>
+                    </ol>
+                </div>
+            </li>
+            <li id="wallp2"><a href="javascript:void(0)" class="wallp">Download fun wallpapers Cut the rope</a>
+                <div class="resolution">
+                    <ol>
+                        <li class="mon">
+                            <a href="images/wallp/2/ctr_exp_wallpaper_1280x768.jpg" target="_blank">1280x768</a>
+                            <a href="images/wallp/2/ctr_exp_wallpaper_1280x1024.jpg" target="_blank">1280x1024</a>
+                            <a href="images/wallp/2/ctr_exp_wallpaper_2560x1440.jpg" target="_blank">2560x1440</a>
+                        </li>
+                        <li class="ipad">
+                            <a href="images/wallp/2/ctr_exp_wallpaper2_768x1024.jpg" target="_blank">Portrait</a>
+                            <a href="images/wallp/2/ctr_exp_wallpaper2_1024x768.jpg" target="_blank">Landscape</a>
+                        </li>
+                        <li class="iphone">
+                            <a href="images/wallp/2/ctr_exp_wallpaper2_640x960.jpg" target="_blank">iPhone 4</a>
+                            <a href="images/wallp/2/ctr_exp_wallpaper2_640x1136-i5.jpg" target="_blank">iPhone 5</a>
+                        </li>
+                    </ol>
+                </div>
+            </li>
+            <li id="wallp3"><a href="javascript:void(0)" class="wallp">Download fun wallpapers Cut the rope</a>
+                <div class="resolution">
+                <ol>
+                        <li class="mon">
+                            <a href="images/wallp/3/ctr_exp_wallpaper_1280x768.png" target="_blank">1280x768</a>
+                            <a href="images/wallp/3/ctr_exp_wallpaper_1280x1024.png" target="_blank">1280x1024</a>
+                            <a href="images/wallp/3/wallpaper_2560x1440.png" target="_blank">2560x1440</a>
+                        </li>
+                        <li class="ipad">
+                            <a href="images/wallp/3/ctr_exp_wallpaper_768x1024.png" target="_blank">Portrait</a>
+                            <a href="images/wallp/3/ctr_exp_wallpaper_1024x768.png" target="_blank">Landscape</a>
+                        </li>
+                        <li class="iphone">
+                            <a href="images/wallp/3/ctr_exp_wallpaper_640x960.png" target="_blank">iPhone 4</a>
+                            <a href="images/wallp/3/ctr_exp_wallpaper_640x1136-i5.jpg" target="_blank">iPhone 5</a>
+                        </li>
+                    </ol>
+                </div>
+            </li>
+        </ol>
+        <section class="papercraft">
+            <a href="images/wallp/box.jpg" class="box" target="_blank">Box Om Nom papercraft</a>
+            <a href="/extras/papercraft/DesktopGremlinsTM_Cut-the-Rope.pdf" class="other" target="_blank">Other Om Nom papercraft</a>
+        </section>
+    <footer class="mainfooter">
+        <nav class="link">
+            <a href="http://zeptolab.com" class="logo">&copy; 2013 ZeptoLab</a>
+            <a href="terms.html" class="small">Terms</a>
+            <a href="privacy.html" class="middle">Privacy</a>
+        </nav>
+        <nav class="soc">
+            <a href="http://www.facebook.com/cuttherope" class="fb" target="_blank">Cut The Rope Facebook</a>
+            <a href="http://twitter.com/Cut_The_Rope" class="tw" target="_blank">Cut The Rope Twitter</a>
+            <a href="http://www.youtube.com/user/ZeptoLab" class="you" target="_blank">Cut The Rope Youtube chanel</a>
+        </nav>
+    </footer>
+    </div>
+</section>
+
+<!-- а вдруг это не ие9! -->
+<section class="content_old_ie">
+<aside>
+    <div id="upgrade">
+        <div id="upgrade-header"></div>
+        <a id="upgrade-button" href="http://windows.microsoft.com/ie"></a>
+    </div>
+</aside>
+</section>
+
+<div id="popupWindow">
+    <div class="popupOuterFrame">
+        <div class="popupInnerFrame" id="slowComputer">
+            <div class="fBtn" id="slowComputerBtn"><img src="" /></div>
+        </div>
+        <div class="popupInnerFrame" id="resetGame">
+            <div id="resetText"></div>
+            <div class="mBtn" id="resetYesBtn"><img src="" /></div>
+            <div class="mBtn" id="resetNoBtn"><img src="" /></div>
+            <div id="resetHoldYes"></div>
+        </div>
+        <div class="popupInnerFrame" id="missingStars">
+            <div id="missingLine1"></div>
+            <div id="missingCount"><div id="missingStar"></div></div>
+            <div id="missingLine2"></div>
+            <div id="missingLine3"></div>
+            <div class="mBtn" id="missingOkBtn"></div>
+        </div>
+    </div>
+</div>
+<script src="scripts/libraries.js?108" type="text/javascript"></script>
+
+<script type="text/javascript" src="scripts/page-libraries.js"></script>
+<script type="text/javascript" src="scripts/preview.js"></script>
+<script type="text/javascript" src="//assets.pinterest.com/js/pinit.js"></script>
+<script src="scripts/sm2.js?108" type="text/javascript"></script>
+<script>
+    if (normal_version) {
+        document.write('<script src="scripts/ctr.js?108"><\/script>')
+    }
+</script>
+<script type="text/javascript">
+    // twitter
+    window.twttr = (function (d,s,id) {
+      var t, js, fjs = d.getElementsByTagName(s)[0];
+      if (d.getElementById(id)) return; js=d.createElement(s); js.id=id;
+      js.src=('https:' == document.location.protocol ? 'https:' : 'http:') + "//platform.twitter.com/widgets.js";
+      fjs.parentNode.insertBefore(js, fjs);
+      return window.twttr || (t = { _e: [], ready: function(f){ t._e.push(f) } });
+    }(document, "script", "twitter-wjs"));
+    twttr.ready(function(twttr) { ZeptoLab.ctr.initTwitter(twttr); });
+
+    // facebook
+    window.fbAsyncInit = function() { ZeptoLab.ctr.initFB(); };
+    (function (d, s, id) {
+        var js, fjs = d.getElementsByTagName(s)[0];
+        if (d.getElementById(id)) return;
+        js = d.createElement(s); js.id = id;
+        js.src = ('https:' == document.location.protocol ? 'https:' : 'http:') + "//connect.facebook.net/en_US/all.js";
+        fjs.parentNode.insertBefore(js, fjs);
+    } (document, 'script', 'facebook-jssdk'));
+
+    // g+
+    (function() {
+        var po = document.createElement('script'); po.type = 'text/javascript'; po.async = true;
+        po.src = 'https://apis.google.com/js/plusone.js';
+        var s = document.getElementsByTagName('script')[0]; s.parentNode.insertBefore(po, s);
+    })();
+
+    // google analytics
+    (function () {
+        var ga = document.createElement('script'); ga.type = 'text/javascript'; ga.async = true;
+        ga.src = ('https:' == document.location.protocol ? 'https://ssl' : 'http://www') + '.google-analytics.com/ga.js';
+        var s = document.getElementsByTagName('script')[0]; s.parentNode.insertBefore(ga, s);
+    })();
+</script>
+
+</body>
+</html>
