@@ -110,8 +110,8 @@ function loadVideo() {
 }
 
 // This function is called when an error is thrown by the player
-function onPlayerError(errorCode) {
-    alert("An error occured of type:" + errorCode);
+function onPlayerError(event) {
+    if (window.console) console.warn("YouTube player error " + event.data);
 }
 
 function onPlayerStateChange(newState) {
@@ -148,7 +148,7 @@ function onPlayerStateChange(newState) {
     } else if (newState.data == 1) {
         window.videoIsPlaying = true;
         var gameTimeout = function () {
-            if (ZeptoLab && ZeptoLab.ctr) {
+            if (window.ZeptoLab && ZeptoLab.ctr) {
                 ZeptoLab.ctr.pauseGame();
             }
         };
@@ -227,44 +227,38 @@ function playPrev() {
 }
 
 // 2. This code loads the IFrame Player API code asynchronously.
+var ytplayer;
+var playerReady = false;
+
 var tag = document.createElement('script');
 tag.src = "https://www.youtube.com/iframe_api";
 var firstScriptTag = document.getElementsByTagName('script')[0];
 firstScriptTag.parentNode.insertBefore(tag, firstScriptTag);
 
-// 3. This function creates an <iframe> (and YouTube player)
-//    after the API code downloads.
-var ytplayer;
+// 3. The API calls this once it has downloaded.
 function onYouTubeIframeAPIReady() {
-
-    if (YT && YT.embed_template) {
-        YT.embed_template = "\u003ciframe width=\"425\" height=\"344\" src=\"\" frameborder=\"0\" allowfullscreen webkitallowfullscreen mozallowfullscreen\u003e\u003c\/iframe\u003e";
-    }
-
-    var videoId = $("#slides .active").parent().attr("href");
-
     ytplayer = new YT.Player('videoDiv', {
         height: '353',
         width: '627',
-        videoId: videoId,
-        playerVars: { 'autoplay': 0, 'html5': 1, 'fs': 1 },
-        events: { 'onStateChange': onPlayerStateChange }
+        playerVars: { autoplay: 0, origin: window.location.origin },
+        events: {
+            onReady: onPlayerReady,
+            onStateChange: onPlayerStateChange,
+            onError: onPlayerError
+        }
     });
-    window.tout = setTimeout(doplay_videofile, 3000);
 }
 
-function doplay_videofile() {
-    if (ytplayer.loadVideoById) {
-        if (getNewVideo().length && window.location.hash == "#newcartoon") {
-            maybeScrollToVid(getNewVideo());
-            click_vid(getNewVideo().find("a").first());
-        } else {
-            click_vid(getLastPlayed().find("a").first());
-        }
-        //play_video();
-    } else {
-        window.tout = setTimeout(doplay_videofile, 3000);
-    }
+// The player's methods only exist from this point on.
+function onPlayerReady() {
+    $(function () {
+        playerReady = true;
+        var li = (getNewVideo().length && window.location.hash == "#newcartoon")
+            ? getNewVideo()
+            : getLastPlayed();
+        maybeScrollToVid(li);
+        click_vid(li.find("a").first());
+    });
 }
 
 function setVideoVolume() {
@@ -278,40 +272,29 @@ function setVideoVolume() {
 }
 
 function playVideo() {
-    if (ytplayer) {
-        // clearTimeout(window.tout);
-        ytplayer.playVideo();
-    }
+    if (playerReady) ytplayer.playVideo();
 }
 
 function pauseVideo() {
-    if (ytplayer) {
-        ytplayer.pauseVideo();
-    }
+    if (playerReady) ytplayer.pauseVideo();
 }
 
 function muteVideo() {
-    if (ytplayer) {
-        ytplayer.mute();
-    }
+    if (playerReady) ytplayer.mute();
 }
 
 function unMuteVideo() {
-    if (ytplayer) {
-        ytplayer.unMute();
-    }
+    if (playerReady) ytplayer.unMute();
 }
 
 function play_video(par) {
     // console.log(par);
     var videoID = $("#slides .active").parent().attr("href");
     clearTimeout(window.tout);
-    if (videoID == "") return;
+    if (!videoID || !playerReady) return;
     hideBtns();
     par = par || "hide"
-    if (ytplayer) {
-        ytplayer.loadVideoById(videoID);
-    }
+    ytplayer.loadVideoById(videoID);
     if (par == "hide") {
         $("#play").css("display", "none");
         $("#videoblock img").css("display", "none");
@@ -326,20 +309,21 @@ function maybeScrollToVid(li){
 }
 
 function click_vid(elem) {
-//alert("click_vid_prev");
-    if (elem.find(".active").lengtn != 0) {
-        $("#slides .active").remove();
-        $("#slides .selected").removeClass("selected");
-        elem.append("<em class='active'>" + elem.parent().index() + "</em>");
-        elem.parent().addClass("selected");
-        appendImg(elem);
-        pauseVideo();
-        play_video("not_hide");
-        pauseVideo();
-        redrawBtns();
+    if (!elem.length) return;
+    clearTimeout(window.tout);
+    $("#slides .active").remove();
+    $("#slides .selected").removeClass("selected");
+    elem.append("<em class='active'>" + elem.parent().index() + "</em>");
+    elem.parent().addClass("selected");
+    appendImg(elem);
 
-
+    // cue = load the video without starting it (no autoplay involved)
+    var videoID = elem.attr("href");
+    if (playerReady) {
+        if (videoID) ytplayer.cueVideoById(videoID);
+        else ytplayer.stopVideo();
     }
+    redrawBtns();
 }
 
 function appendImg(elem) {
@@ -360,13 +344,11 @@ function appendImg(elem) {
 }
 
 function getLastPlayed() {
-    var c = getCookies("lastPlayed");
-    if (c){
-        return $("#slides").find("a[href=" + c + "]").first().parent().next();
-    } else {
-        return $("#slides li").first();
-    }
-    return c;
+    var last = getCookies("lastPlayed");
+    var next = $("#slides li a").filter(function () {
+        return $(this).attr("href") === last;
+    }).first().parent().next();
+    return (last && next.length) ? next : $("#slides li").first();
 }
 
 function getNewVideo() {
@@ -375,18 +357,16 @@ function getNewVideo() {
 
 function setLastPlayed() {
     var l = $("#slides").find(".selected a").attr('href');
-    var c = getCookies();
     return setCookies("lastPlayed", l);
 }
 
 function getCookies(name) {
-    var c  = {}
-    if (!document.cookie) return c;
-    document.cookie.split(';').map(function (e) {
-        var t = e.split('=');
-        c[t[0].trim()] = t[1].trim();
-    });
-    return c[name];
+    var parts = document.cookie.split(';');
+    for (var i = 0; i < parts.length; i++) {
+        var t = parts[i].split('=');
+        if (t[0].trim() === name) return (t[1] || '').trim();
+    }
+    return undefined;
 }
 
 function setCookies(name, val) {
@@ -580,7 +560,7 @@ $(document).ready(
 
         if (window.location.hash == "#cartoons") {
             var gameTimeoutCartoon = function () {
-                if (ZeptoLab && ZeptoLab.ctr) {
+                if (window.ZeptoLab && ZeptoLab.ctr) {
                     ZeptoLab.ctr.pauseGame();
                 }
             };
