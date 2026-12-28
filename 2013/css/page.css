@@ -75,20 +75,20 @@ body.second_page {background: #cc9656 url('../images/page/tilebg.jpg');}
 .version_net body.hd{min-width:1400px}
 body.sd{min-width:996px}
     .ctrCursor {
-        cursor: url(/cursors/cursor.cur),
-        url(/cursors/cursor.png),
+        cursor: url(/cuttherope.net/2013/cursors/s/cuttherope.net/2013/cursors/.cur),
+        url(/cuttherope.net/2013/cursors/s/cuttherope.net/2013/cursors/.png),
         auto
     }
     .ctrCursor a,
 
     .ctrPointer {
-         cursor: url(/cursors/handcursor.cur),
-        url(/cursors/handcursor.png),
+         cursor: url(/cuttherope.net/2013/cursors/s/handcursor.cur),
+        url(/cuttherope.net/2013/cursors/s/handcursor.png),
         auto
     }
     .ctrCursorActive {
-        cursor: url(/cursors/cursorActive.cur),
-        url(/cursors/cursorActive.png),
+        cursor: url(/cuttherope.net/2013/cursors/s/cuttherope.net/2013/cursors/Active.cur),
+        url(/cuttherope.net/2013/cursors/s/cuttherope.net/2013/cursors/Active.png),
         auto
     }
 
