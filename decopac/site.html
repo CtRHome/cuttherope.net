@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<!--[if lt IE 7]>      <html class="no-js lt-ie9 lt-ie8 lt-ie7"> <![endif]-->
+<!--[if IE 7]>         <html class="no-js lt-ie9 lt-ie8"> <![endif]-->
+<!--[if IE 8]>         <html class="no-js lt-ie9"> <![endif]-->
+<!--[if IE 9]>         <html class="no-js ie9"> <![endif]-->
+<!--[if gt IE 9]><!--> <html class="no-js"> <!--<![endif]-->
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+        <title>Cut the Rope</title>
+        <meta name="application-name" content="Cut the Rope" />
+        <meta name="msapplication-tooltip" content="Play Cut the Rope! A mysterious package has arrived, and the little monster inside has only one request… CANDY!" >
+        <meta name="description" content="Play Cut the Rope! A mysterious package has arrived, and the little monster inside has only one request… CANDY!">
+
+        <meta name="HandheldFriendly" content="True">
+        <meta name="MobileOptimized" content="320">
+        <!--<meta name="viewport" content="width=device-width, initial-scale=1">-->
+        <meta http-equiv="cleartype" content="on">
+        <!--<meta name="viewport" content="width=640, initial-scale=1, minimum-scale=0.1">-->
+        <meta name="viewport" content="width=640, initial-scale=0.44, maximum-scale=0.44, minimum-scale=0.44, user-scalable=0">
+
+        <meta name="msapplication-TileColor" content="#222222">
+        <meta name="apple-mobile-web-app-capable" content="yes">
+
+        <link rel="shortcut icon" href="favicon.ico">
+        <link rel="stylesheet" href="css/normalize.css">
+        <link rel="stylesheet" href="css/main.css">
+        <script src="js/vendor/modernizr-2.6.2.min.js"></script>
+
+        <script type="text/javascript">
+            // Подключение стилей в зависимости от устройтсва
+            // Мобидьные устройства
+//            if( /Android|webOS|iPhone|iPad|iPod|BlackBerry/i.test(navigator.userAgent) ) {
+//                document.write('<link rel="stylesheet" href="<?=$this->getSkinUrl("css/mobile.css")?>" type="text/css" media="all"/>');
+//            }
+
+            // Desctop устройтсва
+//            else {
+//                document.write('<link rel="stylesheet" href="<?=$this->getSkinUrl("css/styles.css")?>" type="text/css" media="all"/>');
+//            }
+
+//            Подключение viewport в зависимости от устройства
+//            iPad
+            if((navigator.userAgent.match(/iPad/i))) {
+                var viewPortTag=document.createElement('meta');
+                viewPortTag.id="viewport";
+                viewPortTag.name = "viewport";
+                viewPortTag.content = "width=device-width; initial-scale=1; maximum-scale=1; minimum-scale=0.5; user-scalable=0;";
+                document.getElementsByTagName('head')[0].appendChild(viewPortTag);
+            }
+
+            // iPhone
+            else if ((navigator.userAgent.match(/iPhone|iPod/i))) {
+                var viewPortTag=document.createElement('meta');
+                viewPortTag.id="viewport";
+                viewPortTag.name = "viewport";
+                viewPortTag.content = "width=640, initial-scale=0.44, maximum-scale=0.44, minimum-scale=0.44, user-scalable=0";
+                document.getElementsByTagName('head')[0].appendChild(viewPortTag);
+            }
+
+            //Othet
+            else if (/Android|BlackBerry/i.test(navigator.userAgent)) {
+                var viewPortTag=document.createElement('meta');
+                viewPortTag.id="viewport";
+                viewPortTag.name = "viewport";
+                viewPortTag.content = "width=640, maximum-scale=1.0, maximum-scale=1.0, minimum-scale=0.5, user-scalable=1";
+                document.getElementsByTagName('head')[0].appendChild(viewPortTag);
+            }
+        </script>
+    </head>
+    <body>
+        <header class="header">
+            <div class="i_image_head">
+                <!--<div class="img-head mobile-view"></div>-->
+                <div class="container">
+                    <div class="brand">
+                        <img class="desktop-view" src="img/logo.png" alt="Cut the Rope">
+                        <span class="brand_title">Cut the Rope</span>
+                    </div>
+                </div>
+            </div>
+
+        </header>
+        <div class="split-header-content-top desktop-view"></div>
+
+        <section class="section-wallpaper">
+            <div class="split-header-content-bottom"></div>
+            <div class="container desktop-view">
+                <h2 class="section-title head__w" data-innertext="Wallpaper">Wallpaper</h2>
+                <div class="content-list">
+                    <div class="desktop">
+                        <div class="desktop-wallpaper">
+                            <div class="desktop-wallpaper-img">
+                                <div class="abs">
+                                    <ul class="desktop-wallpaper-list desktop-wallpaper-list_two-column">
+                                        <li class="list-item"><a class="wallpaper-download-link" href="media/wallpapers/cuttherope_wallpaper_2560x1440.jpg" download="cuttherope_wallpaper_2560x1440.jpg">2560x1140</a></li>
+                                        <li class="list-item"><a class="wallpaper-download-link" href="media/wallpapers/cuttherope_wallpaper_1920x1200.jpg" download="cuttherope_wallpaper_1920x1200.jpg">1920x1200</a></li>
+                                        <li class="list-item"><a class="wallpaper-download-link" href="media/wallpapers/cuttherope_wallpaper_1920x1080.jpg" download="cuttherope_wallpaper_1920x1080.jpg">1920x1080</a></li>
+                                        <li class="list-item"><a class="wallpaper-download-link" href="media/wallpapers/cuttherope_wallpaper_1680x1050.jpg" download="cuttherope_wallpaper_1680x1050.jpg">1680x1050</a></li>
+                                        <li class="list-item"><a class="wallpaper-download-link" href="media/wallpapers/cuttherope_wallpaper_1600x1200.jpg" download="cuttherope_wallpaper_1600x1200.jpg">1600x1200</a></li>
+                                        <li class="list-item"><a class="wallpaper-download-link" href="media/wallpapers/cuttherope_wallpaper_1600x900.jpg" download="cuttherope_wallpaper_1600x900.jpg">1600x900</a></li>
+                                    </ul>
+                                    <ul class="desktop-wallpaper-list desktop-wallpaper-list_two-column">
+                                        <li class="list-item"><a class="wallpaper-download-link" href="media/wallpapers/cuttherope_wallpaper_1440x900.jpg" download="cuttherope_wallpaper_1440x900.jpg">1440x900</a></li>
+                                        <li class="list-item"><a class="wallpaper-download-link" href="media/wallpapers/cuttherope_wallpaper_1366x768.jpg" download="cuttherope_wallpaper_1366x768.jpg">1366x768</a></li>
+                                        <li class="list-item"><a class="wallpaper-download-link" href="media/wallpapers/cuttherope_wallpaper_1280x1024.jpg" download="cuttherope_wallpaper_1280x1024.jpg">1280x1024</a></li>
+                                        <li class="list-item"><a class="wallpaper-download-link" href="media/wallpapers/cuttherope_wallpaper_1280x800.jpg" download="cuttherope_wallpaper_1280x800.jpg">1280x800</a></li>
+                                        <li class="list-item"><a class="wallpaper-download-link" href="media/wallpapers/cuttherope_wallpaper_1024x768.jpg" download="cuttherope_wallpaper_1024x768.jpg">1024x768</a></li>
+                                        <li class="list-item"><a class="wallpaper-download-link" href="media/wallpapers/cuttherope_wallpaper_1024x600.jpg" download="cuttherope_wallpaper_1024x600.jpg">1024x600</a></li>
+                                    </ul>
+                                </div>
+                                <img class="img-wlp img-wlp_desktop" src="img/desktop-wallpaper.jpg" alt="">
+                            </div>
+                        </div>
+                        <div class="wallpaper-item-title">
+                            <span class="wallpaper-title-label">Desktop  Mac/PC</span>
+                        </div>
+                    </div>
+                    <div class="tablet">
+                        <div class="tablet-wallpaper">
+                            <div class="tablet-wallpaper-img">
+                                <div class="abs">
+                                    <ul class="tablet-wallpaper-list">
+                                        <li class="list-item"><a class="wallpaper-download-link" href="media/wallpapers/cuttherope_wallpaper_1280x800.jpg" download="cuttherope_wallpaper_1280x800.jpg">1280x800</a></li>
+                                        <li class="list-item"><a class="wallpaper-download-link" href="media/wallpapers/cuttherope_wallpaper_1024x600.jpg" download="cuttherope_wallpaper_1024x600.jpg">1024x600</a></li>
+                                        <li class="list-item"><a class="wallpaper-download-link" href="media/wallpapers/cuttherope_wallpaper_720x1280.jpg" download="cuttherope_wallpaper_720x1280.jpg">720x1280</a></li>
+                                        <li class="list-item"><a class="wallpaper-download-link" href="media/wallpapers/cuttherope_wallpaper_480x800.jpg" download="cuttherope_wallpaper_480x800.jpg">480x800</a></li>
+                                        <li class="list-item"><a class="wallpaper-download-link" href="media/wallpapers/cuttherope_wallpaper_iPad_Retina.jpg" download="cuttherope_wallpaper_iPad_Retina.jpg">iPad Retina</a></li>
+                                        <li class="list-item"><a class="wallpaper-download-link" href="media/wallpapers/cuttherope_wallpaper_iPad.jpg" download="cuttherope_wallpaper_iPad.jpg">iPad</a></li>
+                                    </ul>
+                                </div>
+                                <img class="img-wlp img-wlp_tablet" src="img/tablet-wallpaper.jpg" alt="">
+                            </div>
+                        </div>
+                        <div class="wallpaper-item-title">
+                            <span class="wallpaper-title-label">Tablet</span>
+                        </div>
+                    </div>
+                    <div class="mobile">
+                        <div class="mobile-wallpaper">
+                            <div class="mobile-wallpaper-img">
+                                <div class="abs">
+                                    <ul class="mobile-wallpaper-list">
+                                        <li class="list-item"><a class="wallpaper-download-link" href="media/wallpapers/cuttherope_wallpaper_Retina_iphone.jpg" download="cuttherope_wallpaper_Retina_iphone.jpg">iPhone Retina</a></li>
+                                        <li class="list-item"><a class="wallpaper-download-link" href="media/wallpapers/cuttherope_wallpaper_iPhone4.jpg" download="cuttherope_wallpaper_iPhone4.jpg">iPhone 4</a></li>
+                                        <li class="list-item"><a class="wallpaper-download-link" href="media/wallpapers/cuttherope_wallpaper_iphone.jpg" download="cuttherope_wallpaper_iphone.jpg">iPhone</a></li>
+                                    </ul>
+                                </div>
+                                <img class="img-wlp img-wlp_mobile" src="img/mobile-wallpaper.jpg" alt="">
+                            </div>
+                        </div>
+                        <div class="wallpaper-item-title">
+                            <span class="wallpaper-title-label">Mobile</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section class="section-ringtone">
+            <div class="container">
+                <ul class="list-links list-links__inline mobile-view">
+                    <li class="list-item first-item">
+                        <a class="item-link link-to-get-wallpaper" >Get wallpaper
+                            <select name="select-wallpaper" id="select-wallpaper">
+                                <option value="" disabled selected style="display:none;">Select wallpaper:</option>
+                                <option value="1">For smartphones (640x960)</option>
+                                <option value="2">iPhone4</option>
+                                <option value="3">iPhone Retina</option>
+                                <option value="4">iPad</option>
+                                <option value="5">iPad Retina</option>
+                            </select>
+                        </a>
+                    </li>
+                    <li class="item-link list-item">
+                        <a id="get-free-btn" class="item-link link-to-get-new-game" href="http://puddingmonsters.com/">Get new GAME</a>
+                    </li>
+                </ul>
+                <h2 class="section-title head__r" data-innertext="Ringtones">Ringtones</h2>
+                <div class="ringtone-row">
+                    <div class="ringtone-item">
+                        <div class="icon-link ringtone-link">
+                            <i id="play_main_theme"
+                               class="ringtone-play play-btn">
+                            </i>
+                        </div>
+                        <a class="icon-link ringtone-link" href="media/ringtones/ringtone_01.mp3" download="cuttherope_main_theme.mp3">
+                            <i class="ringtone-download"></i>
+                            <span class="hint">download</span>
+                        </a>
+                        <span class="ringtone-title">Main theme</span>
+                    </div>
+                    <div class="ringtone-item">
+                        <div class="icon-link ringtone-link">
+                            <i id="play_level_theme"
+                               class="ringtone-play play-btn">
+                            </i>
+                        </div>
+                        <a class="icon-link ringtone-link" href="media/ringtones/ringtone_02.mp3" download="cuttherope_level_theme.mp3">
+                            <i class="ringtone-download"></i>
+                            <span class="hint">download</span>
+                        </a>
+                        <span class="ringtone-title">Level theme</span>
+                    </div>
+                    <div class="ringtone-item">
+                        <div class="icon-link ringtone-link">
+                            <i id="play_movie_theme"
+                               class="ringtone-play play-btn">
+                            </i>
+                        </div>
+                        <a class="icon-link ringtone-link" href="media/ringtones/ringtone_03.mp3" download="cuttherope_movie_theme.mp3">
+                            <i class="ringtone-download"></i>
+                            <span class="hint">download</span>
+                        </a>
+                        <span class="ringtone-title">Movie theme</span>
+                    </div>
+                </div>
+            </div>
+
+
+        </section>
+        <div class="split-content-footer-top desktop-view"></div>
+        <footer class="footer">
+            <div class="split-content-footer-bottom"></div>
+            <div class="container">
+                <div class="copyright">
+                    <a class="copyright_link" href="http://zeptolab.com/">
+                        <span class="zeptolab-text">© 2013 Zeptolab</span>
+                    </a>
+                </div>
+                <div class="footer-social-link">
+                    <ul class="social-link-list">
+                        <li class="social-link-list-item">
+                            <a class="icon-link social-link" href="http://www.facebook.com/cuttherope"><i class="icon-facebook"></i></a>
+                        </li>
+                        <li class="social-link-list-item">
+                            <a class="icon-link social-link" href="http://twitter.com/Cut_The_Rope"><i class="icon-twitter"></i></a>
+                        </li>
+                        <li class="social-link-list-item">
+                            <a class="icon-link social-link" href="http://www.youtube.com/user/ZeptoLab"><i class="icon-youtube"></i></a>
+                        </li>
+                    </ul>
+                </div>
+
+            </div>
+        </footer>
+
+        <audio id="ringtone_main_theme" class="player">
+            <source src="media/ringtones/ringtone_01.mp3">
+            <source src="media/ringtones/ringtone_01.ogg">
+            <source src="media/ringtones/ringtone_01.wav">
+        </audio>
+        <audio id="ringtone_level_theme" class="player">
+            <source src="media/ringtones/ringtone_02.mp3">
+            <source src="media/ringtones/ringtone_02.ogg">
+            <source src="media/ringtones/ringtone_02.wav">
+        </audio>
+        <audio id="ringtone_movie_theme" class="player">
+            <source src="media/ringtones/ringtone_03.mp3">
+            <source src="media/ringtones/ringtone_03.ogg">
+            <source src="media/ringtones/ringtone_03.wav">
+        </audio>
+
+        <!--<script src="//ajax.googleapis.com/ajax/libs/jquery/1.8.2/jquery.min.js"></script>-->
+        <script>window.jQuery || document.write('<script src="js/vendor/jquery-1.8.2.min.js"><\/script>')</script>
+        <script src="js/plugins.js"></script>
+        <script src="js/main.js"></script>
+        <script src="js/vendor/analytics.js"></script>
+    </body>
+</html>
